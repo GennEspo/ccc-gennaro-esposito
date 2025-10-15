@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Equilibrio dinamico</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- Canvas a pieno schermo per la visualizzazione -->
+    <canvas id="viz"></canvas>
+    <div id="window-handle"></div>
+
+    <!-- Traccia di drag sui bordi della finestra -->
+<!-- Bordi draggabili della finestra -->
+<div id="window-drag-edges">
+  <div class="drag-edge top"></div>
+  <div class="drag-edge bottom"></div>
+  <div class="drag-edge left"></div>
+  <div class="drag-edge right"></div>
+</div>
+
+
+
+    <!-- Tooltip minimal: appare su hover/click di una forma -->
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+
+    <script src="render.js"></script>
+  </body>
+</html>

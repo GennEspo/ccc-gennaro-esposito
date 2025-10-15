@@ -1,0 +1,97 @@
+/* base */
+html, body {
+  padding: 0;
+  margin: 0;
+  background: transparent; /* ✅ prima era #000 */
+  color: #fff;
+  height: 100%;
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* niente selezione di testo, feeling app */
+* { user-select: none; }
+
+#viz {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* tooltip minimale, solo quando serve */
+.tooltip {
+  position: fixed;
+  top: 0; left: 0;
+  transform: translate(-50%, -140%);
+  padding: 6px 8px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(0,0,0,.75);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease-out, transform 120ms ease-out;
+  white-space: nowrap;
+}
+
+.tooltip.show {
+  opacity: 1;
+  transform: translate(-50%, -160%);
+}
+
+/* Il canvas e il tooltip NON devono trascinare la finestra */
+#viz, #tooltip { -webkit-app-region: no-drag; }
+
+/* Contenitore dei bordi draggabili */
+#window-drag-edges {
+  position: fixed;
+  inset: 0;             /* top/right/bottom/left: 0 */
+  pointer-events: none; /* il contenitore di per sé non intercetta */
+  z-index: 9999;        /* sopra al canvas */
+}
+
+/* Ogni bordo è una striscia sottile che trascina la finestra */
+.drag-edge {
+  position: absolute;
+  -webkit-app-region: drag;
+  pointer-events: auto; /* questi sì */
+  background: transparent; /* invisibile; per debug puoi colorarlo leggermente */
+  /* cursor: move;  <-- attivalo se vuoi feedback visivo */
+}
+
+/* Spessori dei bordi (puoi regolare) */
+.drag-edge.top {
+  top: 0; left: 0; right: 0; height: 10px;
+}
+.drag-edge.bottom {
+  bottom: 0; left: 0; right: 0; height: 10px;
+}
+.drag-edge.left {
+  top: 0; bottom: 0; left: 0; width: 8px;
+}
+.drag-edge.right {
+  top: 0; bottom: 0; right: 0; width: 8px;
+}
+
+/* (Opzionale) Visualizza i bordi per test */
+ /* .drag-edge { background: rgba(255,255,255,0.05); } */
+#window-handle {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 10%;
+  background: #ffffff18;
+  -webkit-app-region: drag; /* permette il drag */
+  z-index: 10000;
+  cursor: move;
+}
+#window-handle:active {
+  transform: scale(0.9);
+}
